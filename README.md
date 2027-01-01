@@ -41,8 +41,8 @@ flowchart LR
 You need Node.js 18 or newer and a browser with WebCodecs support, such as Chrome or Edge.
 
 ```bash
-git clone --recurse-submodules https://github.com/dream-team-horns-and-hooves/template-project.git
-cd template-project
+git clone --recurse-submodules https://github.com/dream-team-horns-and-hooves/clip-craft.git
+cd clip-craft
 npm install
 npm run serve
 ```
