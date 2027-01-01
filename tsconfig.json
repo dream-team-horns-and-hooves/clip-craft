@@ -13,14 +13,14 @@
     "isolatedModules": true,
     "skipLibCheck": true,
     "paths": {
-      "@/*": ["./src/*"],
-      "@client/*": ["./src/client/*"],
-      "@core/*": ["./src/core/*"],
-      "@libs/*": ["./src/libs/*"],
+      "@/*": ["./core/src/*"],
+      "@client/*": ["./client/src/*"],
+      "@core/*": ["./core/src/core/*"],
+      "@libs/*": ["./core/src/libs/*"],
       "react": ["./node_modules/preact/compat/"],
       "react-dom": ["./node_modules/preact/compat/"]
     }
   },
-  "include": ["src"],
+  "include": ["src", "client/src/@types", "core/src/core/types"],
   "files": ["src/index.tsx"]
 }

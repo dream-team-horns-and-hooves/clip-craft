@@ -4,7 +4,7 @@ A video editor that runs entirely in the browser. Files are decoded, edited and 
 
 ![ClipCraft: two clips on the timeline with an image overlay](docs/screenshot.jpg)
 
-This is the final version of our team study project, built in autumn 2023. It brings together the video engine from [core](https://github.com/dream-team-horns-and-hooves/core) and the interface that started in [client](https://github.com/dream-team-horns-and-hooves/client).
+This is the final version of our team study project, built in autumn 2023. It brings together the video engine from [core](https://github.com/dream-team-horns-and-hooves/core) and the interface from [client](https://github.com/dream-team-horns-and-hooves/client). Both are connected as Git submodules, so their code lives only in their own repositories.
 
 ## Features
 
@@ -28,22 +28,26 @@ flowchart LR
 
 | Folder | What is inside |
 |---|---|
-| `src/core/multimedia-controller` | API the interface uses to talk to the worker |
-| `src/core/engine` | Playback, seeking, clip order, preview rendering |
-| `src/core/demuxer`, `src/core/decoder` | Reading MP4 and decoding it with WebCodecs |
-| `src/core/builder`, `src/core/encoder`, `src/core/muxer` | Export to MP4 |
-| `src/client` | Interface: Preact and Preact Signals |
+| `core/src/core/multimedia-controller` | API the interface uses to talk to the worker |
+| `core/src/core/engine` | Playback, seeking, clip order, preview rendering |
+| `core/src/core/demuxer`, `core/src/core/decoder` | Reading MP4 and decoding it with WebCodecs |
+| `core/src/core/builder`, `core/src/core/encoder`, `core/src/core/muxer` | Export to MP4 |
+| `client/src` | Interface: Preact and Preact Signals |
 
 **Stack:** TypeScript, Preact, WebCodecs, Web Workers, OffscreenCanvas, mp4box, mp4-muxer, webpack.
 
 ## Getting started
 
-You need Node.js 18 and a browser with WebCodecs support, such as Chrome or Edge.
+You need Node.js 18 or newer and a browser with WebCodecs support, such as Chrome or Edge.
 
 ```bash
+git clone --recurse-submodules https://github.com/dream-team-horns-and-hooves/template-project.git
+cd template-project
 npm install
 npm run serve
 ```
+
+If you cloned without `--recurse-submodules`, or the `core` and `client` folders are empty, run `git submodule update --init`. The ZIP archive from GitHub does not include submodules.
 
 To build into `dist/`:
 
@@ -51,10 +55,16 @@ To build into `dist/`:
 npm run build:prod
 ```
 
+To get the latest `core` and `client`, then commit the updated links:
+
+```bash
+git submodule update --remote
+git commit -am "Update core and client"
+```
+
 ## Known limitations
 
 - No sound, in the preview or in the exported file
-- Only the first export works; reload the page before exporting again
 - Clips that are not 16:9 are stretched and cropped
 - Exported video has a "Clip Craft" watermark that cannot be turned off
 - The trim, text, copy and delete buttons are placeholders
